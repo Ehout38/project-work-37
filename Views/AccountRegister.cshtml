@@ -1,0 +1,9 @@
+@model AccountInput
+<h1>Register</h1>
+<form asp-action="Register" method="post" class="auth">
+    <div asp-validation-summary="All" class="error"></div>
+    <label asp-for="Username"></label><input asp-for="Username" autocomplete="username" minlength="3" maxlength="60" required />
+    <label asp-for="Password"></label><input asp-for="Password" type="password" autocomplete="new-password" minlength="8" required />
+    <button type="submit">Create account</button>
+</form>
+<p>Already registered? <a asp-action="Login">Log in</a></p>

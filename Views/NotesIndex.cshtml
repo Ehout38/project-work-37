@@ -1,0 +1,29 @@
+@model List<Note>
+<h1>Your notes</h1>
+<p>Keep your ideas and tasks in one place.</p>
+@if (TempData["Error"] is string error) { <p class="error">@error</p> }
+<form asp-action="Index" method="get" class="search">
+    <input name="search" value="@ViewBag.Search" placeholder="Search notes" />
+    <button type="submit">Search</button>
+    <a asp-action="Index">Clear</a>
+</form>
+<form asp-action="Create" method="post" class="new-note">
+    <h2>New note</h2>
+    <input name="Title" placeholder="Title" maxlength="120" required />
+    <textarea name="Content" placeholder="What is on your mind?" maxlength="2000" required></textarea>
+    <button type="submit">Add note</button>
+</form>
+<div class="grid">
+@foreach (var note in Model)
+{
+    <article>
+        <small>@note.CreatedAt.ToString("MMMM d, yyyy")</small>
+        <h2>@note.Title</h2>
+        <p>@note.Content</p>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" name="id" value="@note.Id" />
+            <button type="submit" class="danger">Delete</button>
+        </form>
+    </article>
+}
+</div>
